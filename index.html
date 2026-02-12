@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arte Joven International - Enmarcado Profesional</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    
+    .contact-info {
+      text-align: right;
+      font-size: 14px;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      opacity: 0.95;
+    }
+    
+    .cta-button {
+      background: white;
+      color: #667eea;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    
+    /* Steps Section */
+    .steps {
+      background: white;
+      padding: 60px 20px;
+    }
+    
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto 0;
+    }
+    
+    .step-card {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    
+    .step-card:hover {
+      transform: translateY(-5px);
+      border-color: #667eea;
+      box-shadow: 0 10px 30px rgba(102,126,234,0.2);
+    }
+    
+    .step-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    
+    .step-card h3 {
+      color: #667eea;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+    
+    /* Cotizador Section */
+    .cotizador {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      color: #333;
+      margin-bottom: 40px;
+      position: relative;
+      padding-bottom: 20px;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    select, input {
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s;
+      background: white;
+    }
+    
+    select:focus, input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+    }
+    
+    /* Service Selection */
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    @media (max-width: 768px) {
+      .service-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .service-card {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 30px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 3px solid transparent;
+      position: relative;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    
+    .service-card.selected {
+      border-color: #667eea;
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    }
+    
+    .service-card .icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+    }
+    
+    .service-card h3 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+    
+    .service-card p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .service-card .price {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #667eea;
+      font-size: 18px;
+    }
+    
+    .checkmark {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 24px;
+      color: #667eea;
+      display: none;
+    }
+    
+    .service-card.selected .checkmark {
+      display: block;
+    }
+    
+    /* Results */
+    .results {
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+      padding: 30px;
+      border-radius: 15px;
+      margin-top: 30px;
+      border-left: 5px solid #667eea;
+    }
+    
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .result-row:last-child {
+      border-bottom: none;
+    }
+    
+    .result-label {
+      font-weight: 600;
+      color: #555;
+    }
+    
+    .result-value {
+      font-weight: bold;
+      color: #667eea;
+      font-size: 18px;
+    }
+    
+    .total-row {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 3px solid #667eea;
+      font-size: 24px;
+    }
+    
+    .total-row .result-value {
+      color: #10b981;
+      font-size: 28px;
+    }
+    
+    /* Gallery */
+    .gallery {
+      padding: 60px 20px;
+      background: #f8f9fa;
+    }
+    
+    .frame-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 40px auto 0;
+    }
+    
+    .frame-item {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid #e0e0e0;
+    }
+    
+    .frame-item:hover {
+      transform: scale(1.05);
+      border-color: #667eea;
+      box-shadow: 0 5px 20px rgba(102,126,234,0.3);
+    }
+    
+    .frame-preview {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin-bottom: 10px;
+      border: 3px solid #667eea;
+    }
+    
+    .frame-ref {
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+    
+    .frame-price {
+      font-size: 14px;
+      color: #666;
+    }
+    
+    /* Order Form */
+    .order-section {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-top: 40px;
+    }
+    
+    .order-button {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 18px 50px;
+      border: none;
+      border-radius: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(16,185,129,0.3);
+      margin-top: 20px;
+    }
+    
+    .order-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(16,185,129,0.4);
+    }
+    
+    .order-button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: slideIn 0.3s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 30px;
+      cursor: pointer;
+      color: #999;
+      transition: color 0.3s;
+    }
+    
+    .close-modal:hover {
+      color: #667eea;
+    }
+    
+    .success-icon {
+      font-size: 80px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .modal h2 {
+      text-align: center;
+      color: #667eea;
+      margin-bottom: 30px;
+    }
+    
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    textarea:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+    }
+    
+    /* Footer */
+    footer {
+      background: #2d3748;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-info {
+      margin-bottom: 20px;
+    }
+    
+    .footer-info h3 {
+      margin-bottom: 15px;
+      color: #667eea;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    
+    .social-link {
+      color: white;
+      font-size: 24px;
+      transition: color 0.3s;
+    }
+    
+    .social-link:hover {
+      color: #667eea;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+      
+      .hero p {
+        font-size: 16px;
+      }
+      
+      .section-title {
+        font-size: 28px;
+      }
+      
+      .frame-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+      
+      .service-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Hidden class */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div class="logo">🖼️ ARTE JOVEN INTERNATIONAL</div>
+      <div class="contact-info">
+        <div>📍 CR 42H NO 93-13</div>
+        <div>📱 WhatsApp: +57 301 531 2268</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Enmarcado Profesional a tu Medida</h1>
+    <p>Calidad, diseño y servicio personalizado para tus obras más preciadas</p>
+    <button class="cta-button" onclick="scrollToCotizador()">Cotiza Ahora</button>
+  </section>
+
+  <!-- Steps Section -->
+  <section class="steps">
+    <h2 class="section-title">¿Cómo Funciona?</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">🎨</div>
+        <h3>1. Elige tu Marco</h3>
+        <p>Selecciona entre más de 200 referencias de marcos de alta calidad</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">📏</div>
+        <h3>2. Personaliza</h3>
+        <p>Indica las medidas, tipo de vidrio y opciones de acabado</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🚚</div>
+        <h3>3. Elige tu Servicio</h3>
+        <p>Armado en escuela, envío, instalación a domicilio o montaje en pared</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">✨</div>
+        <h3>4. Recibe tu Obra</h3>
+        <p>Disfruta de tu obra perfectamente enmarcada</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cotizador Section -->
+  <div class="container">
+    <div class="cotizador" id="cotizador">
+      <h2 class="section-title">💰 Cotiza tu Marco</h2>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label>🖼️ Referencia del Marco</label>
+          <select id="refSelect" onchange="actualizarCotizacion()">
+            <option value="">Seleccione una referencia...</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>📐 Alto (cm)</label>
+          <input type="number" id="alto" placeholder="Ej: 50" min="0" step="0.1" oninput="actualizarCotizacion()">
+        </div>
+        
+        <div class="form-group">
+          <label>📐 Ancho (cm)</label>
+          <input type="number" id="ancho" placeholder="Ej: 40" min="0" step="0.1" oninput="actualizarCotizacion()">
+        </div>
+      </div>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label>🪟 Tipo de Vidrio</label>
+          <select id="vidrioSelect" onchange="actualizarCotizacion()">
+            <option value="0">Sin vidrio</option>
+            <option value="50000">Vidrio Normal</option>
+            <option value="70000">Vidrio Antireflectivo</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>🛠️ Materiales Varios (Obligatorio)</label>
+          <select id="materialesSelect" onchange="actualizarCotizacion()">
+            <option value="">Seleccione el tamaño de su obra...</option>
+            <option value="5000">Pequeño (15×10 hasta 30×35) - $5,000</option>
+            <option value="7000">Mediano (40×50 hasta 60×70) - $7,000</option>
+            <option value="10000">Grande (70×80 hasta 90×100) - $10,000</option>
+            <option value="15000">Extra Grande (mayor a 90×100) - $15,000</option>
+          </select>
+        </div>
+      </div>
+      
+      <h3 style="margin-top: 40px; margin-bottom: 20px; color: #667eea; text-align: center; font-size: 24px;">
+        Selecciona tus Servicios (Puedes elegir varios)
+      </h3>
+      
+      <div class="service-cards">
+        <div class="service-card" onclick="selectService('escuela', 10000)">
+          <span class="checkmark">✓</span>
+          <span class="icon">🏫</span>
+          <h3>Armado en Escuela</h3>
+          <p>Trae tu obra a nuestra escuela y nosotros la enmarcamos profesionalmente.</p>
+          <div class="price">Desde $10,000</div>
+        </div>
+        
+        <div class="service-card" onclick="selectService('envio', 25000)">
+          <span class="checkmark">✓</span>
+          <span class="icon">📦</span>
+          <h3>Envío a Domicilio</h3>
+          <p>Recibe el marco y materiales en tu casa para que lo armes tú mismo.</p>
+          <div class="price">Desde $25,000</div>
+        </div>
+        
+        <div class="service-card" onclick="selectService('instalacion', 60000)">
+          <span class="checkmark">✓</span>
+          <span class="icon">👷</span>
+          <h3>Instalación a Domicilio</h3>
+          <p>Nuestro equipo va a tu casa, arma e instala tu marco perfectamente.</p>
+          <div class="price">$60,000</div>
+        </div>
+        
+        <div class="service-card" onclick="selectService('montaje', 40000)">
+          <span class="checkmark">✓</span>
+          <span class="icon">🔨</span>
+          <h3>Montaje en Pared</h3>
+          <p>Instalamos tu marco en la pared con perforación profesional incluida.</p>
+          <div class="price">$40,000</div>
+        </div>
+      </div>
+      
+      <div class="results hidden" id="results">
+        <div class="result-row">
+          <span class="result-label">📏 Perímetro total:</span>
+          <span class="result-value"><span id="perimetro">—</span> cm</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">🖼️ Costo del marco:</span>
+          <span class="result-value">$<span id="costoMarco">—</span></span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">♻️ Costo del desperdicio:</span>
+          <span class="result-value">$<span id="costoDesperdicio">—</span></span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">🪟 Costo del vidrio:</span>
+          <span class="result-value">$<span id="costoVidrio">—</span></span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">🛠️ Materiales varios:</span>
+          <span class="result-value">$<span id="costoMateriales">—</span></span>
+        </div>
+        <div class="result-row">
+          <span class="result-label"><span id="servicioLabel">👷 Servicio:</span></span>
+          <span class="result-value">$<span id="costoServicio">—</span></span>
+        </div>
+        <div class="result-row total-row">
+          <span class="result-label">💎 TOTAL A PAGAR:</span>
+          <span class="result-value">$<span id="totalFinal">—</span></span>
+        </div>
+      </div>
+      
+      <button class="order-button" id="orderButton" onclick="openOrderModal()" disabled>
+        Solicitar Pedido
+      </button>
+    </div>
+  </div>
+
+  <!-- Gallery Section -->
+  <section class="gallery">
+    <h2 class="section-title">Galería de Referencias</h2>
+    <div class="frame-grid" id="frameGallery">
+      <!-- Se llenará dinámicamente con JavaScript -->
+    </div>
+  </section>
+
+  <!-- Order Modal -->
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeOrderModal()">&times;</span>
+      <div class="success-icon">📋</div>
+      <h2>Completa tu Pedido</h2>
+      
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label>👤 Nombre Completo</label>
+        <input type="text" id="customerName" placeholder="Tu nombre">
+      </div>
+      
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label>📧 Email</label>
+        <input type="email" id="customerEmail" placeholder="tu@email.com">
+      </div>
+      
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label>📱 Teléfono</label>
+        <input type="tel" id="customerPhone" placeholder="+57 300 123 4567">
+      </div>
+      
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label>📝 Comentarios Adicionales (Opcional)</label>
+        <textarea id="customerComments" placeholder="Cuéntanos más sobre tu proyecto..."></textarea>
+      </div>
+      
+      <div class="results" style="margin-bottom: 20px;">
+        <h3 style="text-align: center; margin-bottom: 15px; color: #667eea;">Resumen de tu Pedido</h3>
+        <div class="result-row">
+          <span class="result-label">Referencia:</span>
+          <span class="result-value" id="summaryRef">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Medidas:</span>
+          <span class="result-value" id="summaryMedidas">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Servicio:</span>
+          <span class="result-value" id="summaryServicio">—</span>
+        </div>
+        <div class="result-row total-row">
+          <span class="result-label">Total:</span>
+          <span class="result-value" id="summaryTotal">—</span>
+        </div>
+      </div>
+      
+      <button class="order-button" onclick="submitOrder()">
+        Enviar Pedido por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeSuccessModal()">&times;</span>
+      <div class="success-icon">✅</div>
+      <h2>¡Pedido Enviado!</h2>
+      <p style="text-align: center; font-size: 18px; color: #666; margin: 20px 0;">
+        Tu pedido ha sido enviado por WhatsApp. Nos pondremos en contacto contigo pronto.
+      </p>
+      <button class="order-button" onclick="closeSuccessModal()">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>ARTE JOVEN INTERNATIONAL</h3>
+        <p>📍 CR 42H NO 93-13, Barranquilla</p>
+        <p>📱 WhatsApp: +57 301 531 2268</p>
+        <p>⏰ Lunes a Sábado: 8:00 AM - 6:00 PM</p>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📷</a>
+        <a href="https://wa.me/573015312268" class="social-link" target="_blank">💬</a>
+      </div>
+      <p style="margin-top: 30px; font-size: 14px; opacity: 0.7;">
+        © 2025 Arte Joven International. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Datos de marcos (usando tu catálogo completo)
+    const marcos = [
+      { ref: "710", desper: 68, precio: 565, precioVarilla: 124000 },
+      { ref: "1001", desper: 80, precio: 555, precioVarilla: 129000 },
+      { ref: "1003", desper: 80, precio: 555, precioVarilla: 129000 },
+      { ref: "1004", desper: 80, precio: 555, precioVarilla: 129000 },
+      { ref: "1005", desper: 80, precio: 555, precioVarilla: 129000 },
+      { ref: "1007", desper: 80, precio: 555, precioVarilla: 129000 },
+      { ref: "1008", desper: 80, precio: 555, precioVarilla: 129000 },
+      { ref: "1024", desper: 80, precio: 555, precioVarilla: 119000 },
+      { ref: "1028", desper: 80, precio: 565, precioVarilla: 121000 },
+      { ref: "1031", desper: 80, precio: 555, precioVarilla: 129000 },
+      { ref: "1032", desper: 80, precio: 555, precioVarilla: 129000 },
+      { ref: "1101", desper: 24, precio: 113, precioVarilla: 24000 },
+      { ref: "1102", desper: 24, precio: 113, precioVarilla: 24000 },
+      { ref: "1103", desper: 24, precio: 113, precioVarilla: 24000 },
+      { ref: "1104", desper: 24, precio: 113, precioVarilla: 24000 },
+      { ref: "1107", desper: 24, precio: 113, precioVarilla: 24000 },
+      { ref: "1116", desper: 24, precio: 113, precioVarilla: 24000 },
+      { ref: "1518", desper: 40, precio: 286, precioVarilla: 59000 },
+      { ref: "1623", desper: 44, precio: 266, precioVarilla: 59000 },
+      { ref: "1627", desper: 40, precio: 286, precioVarilla: 59000 },
+      { ref: "2002", desper: 32, precio: 228, precioVarilla: 50000 },
+      { ref: "2003", desper: 32, precio: 228, precioVarilla: 50000 },
+      { ref: "2009", desper: 32, precio: 228, precioVarilla: 50000 },
+      { ref: "2011", desper: 32, precio: 228, precioVarilla: 50000 },
+      { ref: "2102", desper: 64, precio: 674, precioVarilla: 151000 },
+      { ref: "2103", desper: 64, precio: 698, precioVarilla: 157000 },
+      { ref: "2203", desper: 72, precio: 1008, precioVarilla: 208000 },
+      { ref: "2206", desper: 72, precio: 899, precioVarilla: 198000 },
+      { ref: "2302", desper: 104, precio: 1880, precioVarilla: 368000 },
+      { ref: "2303", desper: 104, precio: 1880, precioVarilla: 378000 },
+      { ref: "2504", desper: 40, precio: 377, precioVarilla: 85000 },
+      { ref: "2508", desper: 40, precio: 377, precioVarilla: 85000 },
+      { ref: "2512", desper: 40, precio: 377, precioVarilla: 85000 },
+      { ref: "2515", desper: 40, precio: 377, precioVarilla: 85000 },
+      { ref: "2609", desper: 48, precio: 446, precioVarilla: 97000 },
+      { ref: "2617", desper: 48, precio: 446, precioVarilla: 97000 },
+      { ref: "2703", desper: 40, precio: 247, precioVarilla: 56000 },
+      { ref: "2706", desper: 40, precio: 247, precioVarilla: 56000 },
+      { ref: "2801", desper: 18, precio: 110, precioVarilla: 23000 },
+      { ref: "2802", desper: 18, precio: 110, precioVarilla: 23000 },
+      { ref: "2804", desper: 18, precio: 110, precioVarilla: 23000 },
+      { ref: "2805", desper: 24, precio: 112, precioVarilla: 25000 },
+      { ref: "3301", desper: 32, precio: 242, precioVarilla: 51000 },
+      { ref: "3302", desper: 32, precio: 242, precioVarilla: 51000 },
+      { ref: "3402", desper: 40, precio: 282, precioVarilla: 62000 },
+      { ref: "3406", desper: 40, precio: 282, precioVarilla: 62000 },
+      { ref: "3504", desper: 56, precio: 386, precioVarilla: 97000 },
+      { ref: "3507", desper: 56, precio: 386, precioVarilla: 97000 },
+      { ref: "4003", desper: 40, precio: 267, precioVarilla: 68000 },
+      { ref: "4011", desper: 40, precio: 267, precioVarilla: 68000 },
+      { ref: "4101", desper: 32, precio: 266, precioVarilla: 58000 },
+      { ref: "4103", desper: 32, precio: 266, precioVarilla: 58000 },
+      { ref: "4527", desper: 40, precio: 294, precioVarilla: 75000 },
+      { ref: "4528", desper: 56, precio: 376, precioVarilla: 101000 },
+      { ref: "4716", desper: 48, precio: 527, precioVarilla: 114000 },
+      { ref: "4727", desper: 48, precio: 527, precioVarilla: 114000 },
+      { ref: "5009", desper: 72, precio: 802, precioVarilla: 176000 },
+      { ref: "5027", desper: 72, precio: 802, precioVarilla: 176000 },
+      { ref: "5107", desper: 48, precio: 417, precioVarilla: 92000 },
+      { ref: "5116", desper: 48, precio: 417, precioVarilla: 92000 },
+      { ref: "6002", desper: 48, precio: 388, precioVarilla: 86000 },
+      { ref: "6100", desper: 24, precio: 190, precioVarilla: 43000 },
+      { ref: "6101", desper: 24, precio: 190, precioVarilla: 43000 },
+    ];
+
+    // Variables globales
+    let selectedServices = []; // Cambiar a array para múltiples servicios
+    let currentQuote = null;
+
+    // Inicialización
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeFrameSelector();
+      initializeGallery();
+    });
+
+    function initializeFrameSelector() {
+      const select = document.getElementById('refSelect');
+      marcos.sort((a, b) => parseInt(a.ref) - parseInt(b.ref));
+      
+      marcos.forEach(marco => {
+        const option = document.createElement('option');
+        option.value = marco.ref;
+        option.textContent = `Ref. ${marco.ref} - $${marco.precio.toLocaleString('es-CO')}/cm`;
+        select.appendChild(option);
+      });
+    }
+
+    function initializeGallery() {
+      const gallery = document.getElementById('frameGallery');
+      const featuredFrames = marcos.slice(0, 24); // Mostrar primeras 24 referencias
+      
+      featuredFrames.forEach(marco => {
+        const item = document.createElement('div');
+        item.className = 'frame-item';
+        item.onclick = () => selectFrameFromGallery(marco.ref);
+        
+        item.innerHTML = `
+          <div class="frame-preview">🖼️</div>
+          <div class="frame-ref">Ref. ${marco.ref}</div>
+          <div class="frame-price">$${marco.precio.toLocaleString('es-CO')}/cm</div>
+        `;
+        
+        gallery.appendChild(item);
+      });
+    }
+
+    function selectFrameFromGallery(ref) {
+      document.getElementById('refSelect').value = ref;
+      scrollToCotizador();
+      actualizarCotizacion();
+    }
+
+    function scrollToCotizador() {
+      document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectService(type, cost) {
+      const card = event.currentTarget;
+      
+      // Toggle selección
+      if (card.classList.contains('selected')) {
+        // Deseleccionar
+        card.classList.remove('selected');
+        selectedServices = selectedServices.filter(s => s.type !== type);
+      } else {
+        // Seleccionar
+        card.classList.add('selected');
+        selectedServices.push({ type, cost });
+      }
+      
+      actualizarCotizacion();
+    }
+
+    function actualizarCotizacion() {
+      const refSelect = document.getElementById('refSelect');
+      const alto = parseFloat(document.getElementById('alto').value) || 0;
+      const ancho = parseFloat(document.getElementById('ancho').value) || 0;
+      const precioVidrioM2 = parseInt(document.getElementById('vidrioSelect').value) || 0;
+      const costoMateriales = parseInt(document.getElementById('materialesSelect').value) || 0;
+      
+      const marco = marcos.find(m => m.ref === refSelect.value);
+      
+      // Validar que todos los campos obligatorios estén completos
+      if (!marco || alto === 0 || ancho === 0 || selectedServices.length === 0 || costoMateriales === 0) {
+        document.getElementById('results').classList.add('hidden');
+        document.getElementById('orderButton').disabled = true;
+        return;
+      }
+      
+      // Calcular cotización
+      const perimetro = (alto + ancho) * 2;
+      const costoMarco = perimetro * marco.precio;
+      const costoDesperdicio = marco.desper * marco.precio;
+      
+      // Calcular vidrio
+      const areaVidrio = (alto / 100) * (ancho / 100);
+      const costoVidrio = areaVidrio * precioVidrioM2;
+      
+      // Calcular costo total de servicios seleccionados
+      let costoServicioTotal = 0;
+      const serviceLabels = {
+        'escuela': '🏫 Armado en Escuela',
+        'envio': '📦 Envío a Domicilio',
+        'instalacion': '👷 Instalación a Domicilio',
+        'montaje': '🔨 Montaje en Pared'
+      };
+      
+      selectedServices.forEach(service => {
+        let costoServicioFinal = service.cost;
+        
+        // Ajustar precio de "Armado en Escuela" según tamaño
+        if (service.type === 'escuela') {
+          if (alto * ancho <= 1050) costoServicioFinal = 10000;
+          else if (alto * ancho <= 4200) costoServicioFinal = 15000;
+          else if (alto * ancho <= 9000) costoServicioFinal = 20000;
+          else costoServicioFinal = 25000;
+        }
+        
+        costoServicioTotal += costoServicioFinal;
+      });
+      
+      const totalFinal = costoMarco + costoDesperdicio + costoVidrio + costoMateriales + costoServicioTotal;
+      
+      // Guardar cotización actual
+      currentQuote = {
+        ref: marco.ref,
+        alto,
+        ancho,
+        perimetro,
+        costoMarco,
+        costoDesperdicio,
+        costoVidrio,
+        costoMateriales,
+        costoServicio: costoServicioTotal,
+        totalFinal,
+        servicios: selectedServices.map(s => ({ type: s.type, label: serviceLabels[s.type] }))
+      };
+      
+      // Actualizar UI
+      document.getElementById('perimetro').textContent = perimetro.toFixed(2);
+      document.getElementById('costoMarco').textContent = Math.round(costoMarco).toLocaleString('es-CO');
+      document.getElementById('costoDesperdicio').textContent = Math.round(costoDesperdicio).toLocaleString('es-CO');
+      document.getElementById('costoVidrio').textContent = Math.round(costoVidrio).toLocaleString('es-CO');
+      document.getElementById('costoMateriales').textContent = costoMateriales.toLocaleString('es-CO');
+      document.getElementById('costoServicio').textContent = costoServicioTotal.toLocaleString('es-CO');
+      
+      // Actualizar etiqueta de servicio con todos los seleccionados
+      const serviciosTexto = selectedServices.map(s => serviceLabels[s.type]).join(' + ');
+      document.getElementById('servicioLabel').textContent = serviciosTexto;
+      
+      document.getElementById('totalFinal').textContent = Math.round(totalFinal).toLocaleString('es-CO');
+      
+      document.getElementById('results').classList.remove('hidden');
+      document.getElementById('orderButton').disabled = false;
+    }
+
+    function openOrderModal() {
+      if (!currentQuote) return;
+      
+      // Crear texto con todos los servicios seleccionados
+      const serviciosTexto = currentQuote.servicios.map(s => s.label).join(', ');
+      
+      document.getElementById('summaryRef').textContent = `Ref. ${currentQuote.ref}`;
+      document.getElementById('summaryMedidas').textContent = `${currentQuote.alto} × ${currentQuote.ancho} cm`;
+      document.getElementById('summaryServicio').textContent = serviciosTexto;
+      document.getElementById('summaryTotal').textContent = `$${Math.round(currentQuote.totalFinal).toLocaleString('es-CO')}`;
+      
+      document.getElementById('orderModal').classList.add('active');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('active');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.remove('active');
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('customerName').value.trim();
+      const email = document.getElementById('customerEmail').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const comments = document.getElementById('customerComments').value.trim();
+      
+      if (!name || !phone) {
+        alert('Por favor completa al menos tu nombre y teléfono');
+        return;
+      }
+      
+      // Crear texto con todos los servicios seleccionados
+      const serviciosTexto = currentQuote.servicios.map(s => s.label).join(', ');
+      
+      // Construir mensaje de WhatsApp
+      let mensaje = `🖼️ *NUEVO PEDIDO - ARTE JOVEN INTERNATIONAL*\n\n`;
+      mensaje += `👤 *Cliente:* ${name}\n`;
+      mensaje += `📧 *Email:* ${email || 'No proporcionado'}\n`;
+      mensaje += `📱 *Teléfono:* ${phone}\n\n`;
+      mensaje += `📋 *DETALLES DEL PEDIDO:*\n`;
+      mensaje += `🎨 Referencia: ${currentQuote.ref}\n`;
+      mensaje += `📏 Medidas: ${currentQuote.alto} × ${currentQuote.ancho} cm\n`;
+      mensaje += `🚚 Servicios: ${serviciosTexto}\n\n`;
+      mensaje += `💰 *COSTOS:*\n`;
+      mensaje += `Marco: $${Math.round(currentQuote.costoMarco).toLocaleString('es-CO')}\n`;
+      mensaje += `Desperdicio: $${Math.round(currentQuote.costoDesperdicio).toLocaleString('es-CO')}\n`;
+      mensaje += `Vidrio: $${Math.round(currentQuote.costoVidrio).toLocaleString('es-CO')}\n`;
+      mensaje += `Materiales: $${currentQuote.costoMateriales.toLocaleString('es-CO')}\n`;
+      mensaje += `Servicios: $${currentQuote.costoServicio.toLocaleString('es-CO')}\n`;
+      mensaje += `*TOTAL: $${Math.round(currentQuote.totalFinal).toLocaleString('es-CO')}*\n`;
+      
+      if (comments) {
+        mensaje += `\n📝 *Comentarios:*\n${comments}`;
+      }
+      
+      const whatsappURL = `https://wa.me/573015312268?text=${encodeURIComponent(mensaje)}`;
+      
+      // Abrir WhatsApp
+      window.open(whatsappURL, '_blank');
+      
+      // Mostrar modal de éxito
+      closeOrderModal();
+      document.getElementById('successModal').classList.add('active');
+      
+      // Limpiar formulario
+      setTimeout(() => {
+        document.getElementById('customerName').value = '';
+        document.getElementById('customerEmail').value = '';
+        document.getElementById('customerPhone').value = '';
+        document.getElementById('customerComments').value = '';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
